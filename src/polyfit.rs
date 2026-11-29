@@ -142,7 +142,7 @@ impl<T: SimdAble, const K: usize, const D: usize> RegressionState<T, K, D> {
         }
     }
 
-    /// Adds the weighted sample $w_{l, i} \[y_{l, i} - f^{(l)}(0)\]^2$ for all `y` dimensions.
+    /// Adds a weighted sample for the `l`-th derivative of the sampled function at `x=0` for all `y` dimensions.
     ///
     /// # Usage Notes
     ///
@@ -172,7 +172,7 @@ impl<T: SimdAble, const K: usize, const D: usize> RegressionState<T, K, D> {
         }
     }
 
-    /// Adds the weighted sample $w_{l, i} \[y_{l, i} - f^{(l)}(x_{l, i})\]^2$ for all `y` dimensions.
+    /// Adds a weighted sample for the `l`-th derivative of the sampled function at `x` for all `y` dimensions.
     ///
     /// # Usage Notes
     ///

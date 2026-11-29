@@ -189,7 +189,7 @@ impl<T: SimdAble, const K: usize> Debug for XlkSums<T, K> {
 
 /// A compact respresentation of all regression polynomials up to degree `K`.
 #[repr(C)]
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct FitPolynomials<T: SimdAble, const K: usize>(
     // (K+1)(K+2)/2 elements of T.
     T,
@@ -282,6 +282,7 @@ impl<T: SimdAble, const K: usize> FitPolynomials<T, K> {
 
 /// The associated error for the accompanying regression polynomials up to degree `K`.
 #[repr(transparent)]
+#[derive(Clone)]
 pub struct FitErrors<T: SimdAble, const K: usize>(KP1Array<T, K>);
 
 impl<T: SimdAble, const K: usize> FitErrors<T, K> {
