@@ -37,24 +37,24 @@ pub fn main() {
 
     // This should produce the following approximate polynomial regressions up to degree 2:
 
-    // [ 3.0 ]
+    // [3.0]
     fit.polynomials.array_p::<0>();
     // &[3.0]
     fit.polynomials.slice_p(0);
 
-    // [ 2.0, 1.0 ]
+    // [2.0, 1.0]
     fit.polynomials.array_p::<1>();
-    // &[ 2.0, 1.0]
+    // &[2.0, 1.0]
     fit.polynomials.slice_p(1);
 
-    // [ 2.0, 1.0, 0.0 ]
+    // [2.0, 1.0, 0.0]
     fit.polynomials.array_p::<2>();
-    // &[ 2.0, 1.0, 0.0 ]
+    // &[2.0, 1.0, 0.0]
     fit.polynomials.slice_p(2);
 
-    // [ 2.0, 1.0, 0.0, 0.0 ]
+    // [2.0, 1.0, 0.0, 0.0]
     fit.polynomials.array_p::<3>();
-    // &[ 2.0, 1.0, 0.0 ]
+    // &[2.0, 1.0, 0.0]
     fit.polynomials.slice_p(3);
 }
 ```
@@ -91,13 +91,13 @@ pub fn main() {
 
     // This should produce the following approximate polynomial regressions up to degree 2:
 
-    // &[ 1.0 ]
+    // &[1.0]
     fit.polynomials.slice_p(0);
 
-    // &[ 1.0, 2.0 ]
+    // &[1.0, 2.0]
     fit.polynomials.slice_p(1);
 
-    // &[ 1.0, 2.0, 3.0 ]
+    // &[1.0, 2.0, 1.5]
     fit.polynomials.slice_p(2);
 }
 ```
@@ -153,7 +153,7 @@ where $T$ is the current time.
 ## Version 
 
 ```
-0.1.0
+0.1.1
 ```
 
 ## License
