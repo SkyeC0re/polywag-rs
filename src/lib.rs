@@ -37,7 +37,7 @@
 //!     fit.polynomials.array_p::<0>();
 //!     // &[3.0]
 //!     fit.polynomials.slice_p(0);
-//!     
+//!
 //!     // [ 2.0, 1.0 ]
 //!     fit.polynomials.array_p::<1>();
 //!     // &[ 2.0, 1.0]

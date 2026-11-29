@@ -10,6 +10,14 @@ use core::{
 
 use pastey::paste;
 
+mod u8array {
+    use bytemuck::Zeroable;
+
+    pub trait U8Array: Copy + Zeroable {}
+    impl<const N: usize> U8Array for [u8; N] {}
+}
+use u8array::U8Array;
+
 macro_rules! wide_float_simd_field_impl {
    ( $($name:ty : $elm:ty : $lanes:expr),* ) => {
         $(paste! {
@@ -272,7 +280,7 @@ pub trait SimdAble: SimdField<Element = Self> + PartialOrd + Debug {
     type SimdT: SimdField<Element = Self>;
 
     /// A `u8` array type which has at least half the size of `Self``.
-    type Half: Copy + Zeroable;
+    type Half: U8Array;
 
     fn is_finite(&self) -> bool;
 
