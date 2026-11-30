@@ -127,19 +127,23 @@
 //!         let t = t as f32;
 //!         // Sample weights decay to 0.9 of their value every time unit.
 //!         r.scale(0.9);
-//!
-//!         r.update(0, 1.0, t, [f32::sin(t)]);
-//!         // The current filter response.
+//!         // Shift all previous samples to the left by one time unit.
+//!         r.shift(-1.0);
+//!         // Add the new sample at the origin, where the origin currently
+//!         // corresponds to time `t`.
+//!         r.update_at_zero(0, 1.0, [f32::sin(t)]);
+//!         // The current filter response centered around `t`.
 //!         let [fit] = r.compute_fit();
 //!     }
 //! }
 //! ```
 //!
-//! The code above effectively produces the second degree polynomial $P$ which minimizes
-//! the least squares sum of the exponentially decaying sine samples and original bias:
+//! The code above effectively produces the second degree polynomial $P$ centered around $T$
+//! which minimizes the least squares sum of the exponentially decaying sine samples
+//! and original bias:
 //!
 //! $$
-//! \sum_{l=0}^2 0.9^{T} \epsilon \left[ P^{(l)}(t) \right]^2 + \sum_{t=1} 0.9^{T-t} \left[ \sin(t) - P(t)  \right]^2
+//! \sum_{l=0}^2 0.9^{T} \epsilon \left[ P^{(l)}(-T) \right]^2 + \sum_{t=1} 0.9^{T-t} \left[ \sin(t) - P(t-T)  \right]^2
 //! $$
 //!
 //! where $T$ is the current time.

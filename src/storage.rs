@@ -64,6 +64,7 @@ macro_rules! kp1_arr {
         )
     };
 }
+
 impl<T, const K: usize> Deref for KP1Array<T, K> {
     type Target = [T];
 
@@ -302,6 +303,7 @@ impl<T: SimdAble, const K: usize> FitErrors<T, K> {
     }
 }
 
+#[derive(Clone)]
 pub struct Fit<T: SimdAble, const K: usize> {
     /// The regression polynomials up to degree `K`.
     pub polynomials: FitPolynomials<T, K>,

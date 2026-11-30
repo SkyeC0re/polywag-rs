@@ -8,8 +8,6 @@ use core::{
     ptr, slice,
 };
 
-use pastey::paste;
-
 mod u8array {
     use bytemuck::Zeroable;
 
@@ -20,7 +18,7 @@ use u8array::U8Array;
 
 macro_rules! wide_float_simd_field_impl {
    ( $($name:ty : $elm:ty : $lanes:expr),* ) => {
-        $(paste! {
+        $(
         impl SimdField for $name {
             const SF_ZERO: Self = Self::ZERO;
             const SF_ONE: Self = Self::ONE;
@@ -93,7 +91,7 @@ macro_rules! wide_float_simd_field_impl {
                 self.round()
             }
         }
-        })*
+        )*
     };
 }
 
