@@ -143,7 +143,7 @@
 //! and original bias:
 //!
 //! $$
-//! \sum_{l=0}^2 0.9^{T} \epsilon \left[ P^{(l)}(-T) \right]^2 + \sum_{t=1} 0.9^{T-t} \left[ \sin(t) - P(t-T)  \right]^2
+//! \sum_{l=0}^2 0.9^{T} \epsilon \left[ P^{(l)}(-T) \right]^2 + \sum_{t=1}^T 0.9^{T-t} \left[ \sin(t) - P(t-T)  \right]^2
 //! $$
 //!
 //! where $T$ is the current time.

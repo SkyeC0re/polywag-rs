@@ -29,3 +29,7 @@ args = ["doc", "--no-deps"]
 [tasks.readme]
 command = "cargo"
 args = ["readme", "-o", "README.md"]
+
+[tasks.test-coverage]
+command = "cargo"
+args = ["llvm-cov", "--html"]

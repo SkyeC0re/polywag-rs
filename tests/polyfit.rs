@@ -444,6 +444,25 @@ fn test_saturated_zero_error_fit_d3_1<T: TestableSimd>() {
 }
 test_all_types!(test_saturated_zero_error_fit_d3_1);
 
+fn test_saturated_zero_error_fit_d3_2<T: TestableSimd>() {
+    let scale = T::from_usize(50).recip();
+    let sample_positions: Vec<(T, T)> = (0..100)
+        .into_iter()
+        .rev()
+        .map(|i| (T::from_usize(1), T::from_usize(i) * scale))
+        .collect();
+
+    saturated_zero_error_fit::<T, _>(
+        kp1_arr![
+            T::from_usize(10).recip(),
+            T::SF_ZERO,
+            T::SF_ZERO - T::from_usize(3)
+        ],
+        &sample_positions,
+    )
+}
+test_all_types!(test_saturated_zero_error_fit_d3_2);
+
 fn test_saturated_zero_error_shift_fit_d2_1<T: TestableSimd>() {
     let scale = T::from_usize(1).recip();
     let sample_positions: Vec<(T, T)> = (0..100)
@@ -480,6 +499,26 @@ fn test_saturated_zero_error_shift_fit_d3_1<T: TestableSimd>() {
     )
 }
 test_all_types!(test_saturated_zero_error_shift_fit_d3_1);
+
+fn test_saturated_zero_error_shift_fit_d3_2<T: TestableSimd>() {
+    let scale = T::from_usize(50).recip();
+    let sample_positions: Vec<(T, T)> = (0..100)
+        .into_iter()
+        .rev()
+        .map(|i| (T::from_usize(1), T::from_usize(i) * scale))
+        .collect();
+
+    saturated_zero_error_shift_fit::<T, _>(
+        kp1_arr![
+            T::from_usize(10).recip(),
+            T::SF_ZERO,
+            T::SF_ZERO - T::from_usize(3)
+        ],
+        &sample_positions,
+        T::from_usize(2),
+    )
+}
+test_all_types!(test_saturated_zero_error_shift_fit_d3_2);
 
 fn test_bias_only_d0_1<T: TestableSimd>() {
     bias_fit(kp1_arr![(T::from_usize(1), [T::from_usize(2)])]);

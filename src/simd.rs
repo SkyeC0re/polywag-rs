@@ -5,7 +5,7 @@ use core::{
     marker::PhantomData,
     num::NonZeroUsize,
     ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign},
-    ptr, slice,
+    slice,
 };
 
 mod u8array {
@@ -317,73 +317,3 @@ wide_simd_able_impl![
     f32 : MaxSimdf32 : 2,
     f64 : MaxSimdf64: 4
 ];
-
-#[inline(always)]
-pub(crate) unsafe fn _zip_compute_assign<
-    const A: usize,
-    const RA: usize,
-    const R: usize,
-    T: SimdAble,
-    F: FnMut(&mut [T::SimdT; RA], &[T::SimdT; R]) -> [T::SimdT; A],
->(
-    mut assigns: [&mut [T]; A],
-    mut read_assigns: [&mut [T]; RA],
-    reads: [&[T]; R],
-    len: usize,
-    mut f: F,
-) {
-    if len == 0 {
-        return;
-    }
-
-    let mut read_assigns_simd = [<T::SimdT>::SF_ONE; RA];
-    let mut reads_simd = [<T::SimdT>::SF_ONE; R];
-
-    let mut offset = 0;
-    while offset < len {
-        let chunk_size = (len - offset).min(T::SimdT::SF_LANES.get());
-        unsafe {
-            for (dim, read_assign) in read_assigns.iter().enumerate() {
-                ptr::copy_nonoverlapping::<T>(
-                    read_assign.get_unchecked(offset) as *const T,
-                    read_assigns_simd
-                        .get_unchecked_mut(dim)
-                        .as_mut_slice()
-                        .as_mut_ptr(),
-                    chunk_size,
-                );
-            }
-
-            for (dim, read) in reads.iter().enumerate() {
-                ptr::copy_nonoverlapping::<T>(
-                    read.get_unchecked(offset) as *const T,
-                    reads_simd
-                        .get_unchecked_mut(dim)
-                        .as_mut_slice()
-                        .as_mut_ptr(),
-                    chunk_size,
-                );
-            }
-
-            let assigns_simd = f(&mut read_assigns_simd, &reads_simd);
-
-            for (dim, assign) in assigns.iter_mut().enumerate() {
-                ptr::copy_nonoverlapping::<T>(
-                    assigns_simd.get_unchecked(dim).as_slice().as_ptr(),
-                    assign.get_unchecked_mut(offset) as *mut T,
-                    chunk_size,
-                );
-            }
-
-            for (dim, read_assign) in read_assigns.iter_mut().enumerate() {
-                ptr::copy_nonoverlapping::<T>(
-                    read_assigns_simd.get_unchecked(dim).as_slice().as_ptr(),
-                    read_assign.get_unchecked_mut(offset) as *mut T,
-                    chunk_size,
-                );
-            }
-        }
-
-        offset += T::SimdT::SF_LANES.get();
-    }
-}
