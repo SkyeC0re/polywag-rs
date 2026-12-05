@@ -11,12 +11,39 @@ use std::fmt::Display;
 pub trait TestableSimd:
     SimdAble + AbsDiffEq<Epsilon = Self> + RelativeEq<Epsilon = Self> + Into<F256>
 {
+    fn exp(self) -> Self;
+
+    fn ln(self) -> Self;
+
+    fn abs(self) -> Self;
 }
 
-impl<T> TestableSimd for T where
-    T: SimdAble + AbsDiffEq<Epsilon = Self> + RelativeEq<Epsilon = Self> + Into<F256>
-{
+macro_rules! impl_testable_simd {
+    ($($t:ty),*) => {
+    $(
+        impl TestableSimd for $t {
+            fn exp(self) -> Self {
+                self.exp()
+            }
+
+            fn ln(self) -> Self {
+                self.ln()
+            }
+
+            fn abs(self) -> Self {
+                self.abs()
+            }
+        }
+    )*
+    };
 }
+
+impl_testable_simd!(f32, f64);
+
+// impl<T> TestableSimd for T where
+//     T: SimdAble + AbsDiffEq<Epsilon = Self> + RelativeEq<Epsilon = Self> + Into<F256>
+// {
+// }
 
 pub const TEST_EPS_PERCENTAGE: usize = 50;
 
@@ -60,6 +87,13 @@ macro_rules! test_all_types {
 #[derive(Clone, Copy, PartialEq, PartialOrd)]
 #[repr(transparent)]
 pub struct F256(f256);
+
+impl F256 {
+    #[inline(always)]
+    pub fn abs(self) -> Self {
+        Self(self.0.abs())
+    }
+}
 
 impl Add for F256 {
     type Output = Self;
@@ -132,22 +166,6 @@ impl Neg for F256 {
     }
 }
 
-impl Deref for F256 {
-    type Target = f256;
-
-    #[inline(always)]
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
-}
-
-impl DerefMut for F256 {
-    #[inline(always)]
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
-}
-
 impl From<f32> for F256 {
     fn from(value: f32) -> Self {
         Self(f256::from(value))
@@ -200,43 +218,13 @@ impl SimdField for F256 {
     }
 
     #[inline(always)]
-    fn abs(self) -> Self {
-        Self((&self.0).abs())
-    }
-
-    #[inline(always)]
     fn max(self, other: Self) -> Self {
         Self(self.0.max(other.0))
     }
 
     #[inline(always)]
-    fn exp(self) -> Self {
-        Self((&self.0).exp())
-    }
-
-    #[inline(always)]
-    fn ln(self) -> Self {
-        Self((&self.0).ln())
-    }
-
-    #[inline(always)]
     fn recip(self) -> Self {
         Self((&self.0).recip())
-    }
-
-    #[inline(always)]
-    fn exp2(self) -> Self {
-        Self((&self.0).exp2())
-    }
-
-    #[inline(always)]
-    fn log2(self) -> Self {
-        Self((&self.0).log2())
-    }
-
-    #[inline(always)]
-    fn round(self) -> Self {
-        Self((&self.0).round())
     }
 }
 

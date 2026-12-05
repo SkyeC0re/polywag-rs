@@ -52,43 +52,13 @@ macro_rules! wide_float_simd_field_impl {
             }
 
             #[inline(always)]
-            fn abs(self) -> Self {
-                self.abs()
-            }
-
-            #[inline(always)]
             fn max(self, other: Self) -> Self {
                 self.max(other)
             }
 
             #[inline(always)]
-            fn exp(self) -> Self {
-                self.exp()
-            }
-
-            #[inline(always)]
-            fn ln(self) -> Self {
-                self.ln()
-            }
-
-            #[inline(always)]
-            fn log2(self) -> Self {
-                self.log2()
-            }
-
-            #[inline(always)]
-            fn exp2(self) -> Self {
-                self.exp2()
-            }
-
-            #[inline(always)]
             fn recip(self) -> Self {
                Self::SF_ONE / self
-            }
-
-            #[inline(always)]
-            fn round(self) -> Self {
-                self.round()
             }
         }
         )*
@@ -168,21 +138,9 @@ pub trait SimdField:
 
     fn reduce_add(self) -> Self::Element;
 
-    fn abs(self) -> Self;
-
     fn max(self, other: Self) -> Self;
 
-    fn exp(self) -> Self;
-
-    fn ln(self) -> Self;
-
-    fn log2(self) -> Self;
-
-    fn exp2(self) -> Self;
-
     fn recip(self) -> Self;
-
-    fn round(self) -> Self;
 }
 
 macro_rules! primitive_float_simd_field_impl {
@@ -222,43 +180,13 @@ macro_rules! primitive_float_simd_field_impl {
             }
 
             #[inline(always)]
-            fn abs(self) -> Self {
-                self.abs()
-            }
-
-            #[inline(always)]
             fn max(self, other: Self) -> Self {
                 self.max(other)
             }
 
             #[inline(always)]
-            fn exp(self) -> Self {
-                self.exp()
-            }
-
-            #[inline(always)]
-            fn ln(self) -> Self {
-                self.ln()
-            }
-
-            #[inline(always)]
-            fn log2(self) -> Self {
-                self.log2()
-            }
-
-            #[inline(always)]
-            fn exp2(self) -> Self {
-                self.exp2()
-            }
-
-            #[inline(always)]
             fn recip(self) -> Self {
                 self.recip()
-            }
-
-            #[inline(always)]
-            fn round(self) -> Self {
-                self.round()
             }
         }
         )*
